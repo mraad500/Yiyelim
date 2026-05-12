@@ -125,8 +125,7 @@ private struct BranchCard: View {
                         }
                     }
                     Button {
-                        let location = CLLocation(latitude: branch.coordinate.latitude, longitude: branch.coordinate.longitude)
-                        let item = MKMapItem(location: location, address: nil)
+                        let item = MKMapItem(placemark: MKPlacemark(coordinate: branch.coordinate))
                         item.name = branch.nameAr
                         item.openInMaps()
                     } label: {

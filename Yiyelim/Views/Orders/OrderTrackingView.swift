@@ -277,8 +277,7 @@ struct OrderTrackingView: View {
     }
 
     private func openInMaps(_ coordinate: CLLocationCoordinate2D, name: String) {
-        let location = CLLocation(latitude: coordinate.latitude, longitude: coordinate.longitude)
-        let item = MKMapItem(location: location, address: nil)
+        let item = MKMapItem(placemark: MKPlacemark(coordinate: coordinate))
         item.name = name
         item.openInMaps()
     }
